@@ -186,57 +186,57 @@ class Player:
         self.rings = [(x, y+self.game.flow_increase, s+1) for (x, y, s) in self.rings if s+1 < self.MAX_RING_SIZE]
 
     def draw(self):
+        def draw_shadow_start():
+            pyxel.pal(3, 5)
+            pyxel.pal(11, 5)
+            pyxel.pal(10, 5)
+        def draw_shadow_end():
+            pyxel.pal()
 
         for (x, y, size) in self.rings:
             pyxel.circb(x, y, size, 6)
 
+        dcol = 12
         # 腕部分
         if self.ani_frame <= pyxel.frame_count < self.ani_frame+self.ANI_FRAME_COUNT*(1):
-            pyxel.pal(3, 5)
-            pyxel.pal(11, 5)
-            pyxel.pal(10, 5)
-            pyxel.blt(self.x-8+1, self.y-8+1, 0, 32, 0, 16, 16, 12)
-            pyxel.blt(self.x+8+1, self.y-8+1, 0, 32, 0, -16, 16, 12)
-            pyxel.pal()
-            pyxel.blt(self.x-8, self.y-8, 0, 32, 0, 16, 16, 12)
-            pyxel.blt(self.x+8, self.y-8, 0, 32, 0, -16, 16, 12)
+            lx, ly = self.x-8, self.y-8
+            rx, ry = self.x+8, self.y-8
+            u, v, w, h = 32, 0, 16, 16
         elif self.ani_frame+self.ANI_FRAME_COUNT*(1) <= pyxel.frame_count < self.ani_frame+self.ANI_FRAME_COUNT*(2):
-            pyxel.pal(3, 5)
-            pyxel.pal(11, 5)
-            pyxel.pal(10, 5)
-            pyxel.blt(self.x-8+1, self.y-8+1, 0, 48, 0, 16, 16, 12)
-            pyxel.blt(self.x+8+1, self.y-8+1, 0, 48, 0, -16, 16, 12)
-            pyxel.pal()
-            pyxel.blt(self.x-8, self.y-8, 0, 48, 0, 16, 16, 12)
-            pyxel.blt(self.x+8, self.y-8, 0, 48, 0, -16, 16, 12)
+            lx, ly = self.x-8, self.y-8
+            rx, ry = self.x+8, self.y-8
+            u, v, w, h = 48, 0, 16, 16
         elif self.ani_frame+self.ANI_FRAME_COUNT*(2) <= pyxel.frame_count < self.ani_frame+self.ANI_FRAME_COUNT*(3):
-            pyxel.pal(3, 5)
-            pyxel.pal(11, 5)
-            pyxel.pal(10, 5)
-            pyxel.blt(self.x-8+1, self.y-8+1, 0, 64, 0, 16, 16, 12)
-            pyxel.blt(self.x+8+1, self.y-8+1, 0, 64, 0, -16, 16, 12)
-            pyxel.pal()
-            pyxel.blt(self.x-8, self.y-8, 0, 64, 0, 16, 16, 12)
-            pyxel.blt(self.x+8, self.y-8, 0, 64, 0, -16, 16, 12)
+            lx, ly = self.x-8, self.y-8
+            rx, ry = self.x+8, self.y-8
+            u, v, w, h = 64, 0, 16, 16
         else:
-            pyxel.pal(3, 5)
-            pyxel.pal(11, 5)
-            pyxel.pal(10, 5)
-            pyxel.blt(self.x+1, self.y+1, 0, 16, 0, 8, 8, 12)
-            pyxel.blt(self.x+8+1, self.y+1, 0, 16, 0, -8, 8, 12)
-            pyxel.pal()
-            pyxel.blt(self.x, self.y, 0, 16, 0, 8, 8, 12)
-            pyxel.blt(self.x+8, self.y, 0, 16, 0, -8, 8, 12)
+            lx, ly = self.x, self.y
+            rx, ry = self.x+8, self.y
+            u, v, w, h = 16, 0, 8, 8
+            
+        draw_shadow_start()
+        pyxel.blt(lx+1, ly+1, 0, u, v, w, h, dcol)
+        pyxel.blt(rx, ry+1, 0, u, v, -w, h, dcol)
+        draw_shadow_end()
+        pyxel.blt(lx, ly, 0, u, v, w, h, dcol)
+        pyxel.blt(rx, ry, 0, u, v, -w, h, dcol)
+
         
         # あし
-        pyxel.pal(3, 5)
-        pyxel.pal(11, 5)
-        pyxel.pal(10, 5)
-        pyxel.blt(self.x+1, self.y+8+1, 0, 16, 8, 8, 8, 12)
-        pyxel.blt(self.x+8+1, self.y+8+1, 0, 16, 8, -8, 8, 12)
-        pyxel.pal()
-        pyxel.blt(self.x, self.y+8, 0, 16, 8, 8, 8, 12)
-        pyxel.blt(self.x+8, self.y+8, 0, 16, 8, -8, 8, 12)
+        if self.ani_frame <= pyxel.frame_count < self.ani_frame+self.ANI_FRAME_COUNT*(1):
+            u, v, w, h = 56, 16, 8, 18
+        elif self.ani_frame+self.ANI_FRAME_COUNT*(1) <= pyxel.frame_count < self.ani_frame+self.ANI_FRAME_COUNT*(2):
+            u, v, w, h = 48, 16, 8, 16
+        else:
+            u, v, w, h = 16, 8, 8, 8
+
+        draw_shadow_start()
+        pyxel.blt(self.x+1, self.y+8+1, 0, u, v, w, h, dcol)
+        pyxel.blt(self.x+w+1, self.y+8+1, 0, u, v, -w, h, dcol)
+        draw_shadow_end()
+        pyxel.blt(self.x, self.y+8, 0, u, v, w, h, dcol)
+        pyxel.blt(self.x+w, self.y+8, 0, u, v, -w, h, dcol)
 
 
 class Game:
