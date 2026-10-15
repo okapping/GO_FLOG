@@ -1,6 +1,7 @@
 import pyxel
 import webbrowser
 from device_checker import DeviceChecker
+from js import window
 
 # 背景クラス
 class Background:
@@ -274,6 +275,7 @@ class Game:
         #test
         # ゲームの初期化
         self.__game_init()
+        self.load_data()
 
         self.__change_scene(Scene.TITLE)
         pyxel.run(self.update, self.draw)
@@ -297,6 +299,21 @@ class Game:
         Background(self)
         Player(self)
     
+    def save_data(self):
+        window.localStorage.setItem(
+            "go-frog-sound",
+            "true" if self.bgm else "false"
+        )
+
+    def load_data(self):
+        data = window.localStorage.getItem("go-frog-sound")
+
+        if data is None or str(data) == "jsnull":
+            self.bgm = True
+            return
+
+        self.bgm = str(data).lower() == "true"
+
     def __change_scene(self, scene):
         """画面変更時に必ず行う初期化を行うメソッド
         """
@@ -479,6 +496,7 @@ class Game:
                 and y <= pyxel.mouse_y < y+h
             ):
                 self.bgm = not self.bgm
+                self.save_data()
                 if self.bgm:
                     self.__play_bgm()
                 else:
