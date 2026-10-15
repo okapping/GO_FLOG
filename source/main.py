@@ -141,10 +141,12 @@ class Player:
         # 右入力
         if pyxel.btnp(pyxel.KEY_RIGHT) or click_right:
             self.is_jumping_dir = self.JDIR_RIGTH
+            self.game.play_se_2()
 
         # 左入力
         if pyxel.btnp(pyxel.KEY_LEFT) or click_left:
             self.is_jumping_dir = self.JDIR_LEFT
+            self.game.play_se_2()
 
         # 右へジャンプ中の場合
         if self.is_jumping_dir == self.JDIR_RIGTH:
@@ -239,6 +241,14 @@ class Player:
         pyxel.blt(self.x+w, self.y+8, 0, u, v, -w, h, dcol)
 
 
+bgm_main = [
+    "Q100 T133 L16 @2 V91 @ENV1{127,53,102,115,102,9,0} @VIB0 @GLI0 O4 G16&16&16&16&16&16&16&16&16&16&16&16&16&16&16&16 R16&16&16&16&16&16 @ENV1{127,21,117,9,0} O5 F16&16 O4 A+16&16 O5 C16&16 D16&16 O4 F16&16 @ENV1{127,53,102,115,102,9,0} G16&16&16&16&16&16&16&16&16&16&16&16&16&16&16&16 @ENV1{127,53,102,52,102,9,0} O5 D16&16&16&16&16&16&16&16&16&16 @ENV1{127,21,117,9,0} D16&16 O4 A+16&16 O5 D16&16 @ENV1{127,53,102,115,102,9,0} O4 G16&16&16&16&16&16&16&16&16&16&16&16&16&16&16&16 R16&16&16&16&16&16 @ENV1{127,21,117,9,0} O5 F16&16 O4 A+16&16 O5 C16&16 D16&16 O4 F16&16 @ENV1{127,53,102,52,102,9,0} E16&16&16&16&16&16&16&16&16&16 @ENV1{127,21,117,9,0} O5 E16&16 O4 E16&16 E16&16 @ENV1{127,53,102,52,102,9,0} F16&16&16&16&16&16&16&16&16&16 @ENV1{127,21,117,9,0} G16&16 G16&16 O5 D16&16",
+    "Q100 T133 L16 @2 V73 @ENV1{127,45,106,9,0} @VIB0 @GLI0 O4 E16&16&16&16 O3 E16&16&16&16 O4 E16&16&16&16 O3 E16&16&16&16 O4 D16&16&16&16 @ENV1{127,23,116,9,0} D16&16 O5 D16&16 O4 F16&16 @ENV1{127,45,106,9,0} F16&16&16&16 R16&16 E16&16&16&16 E16&16&16&16 O3 G16&16&16&16 G16&16&16&16 O4 A+16&16&16&16 @ENV1{127,23,116,9,0} A16&16 G16&16 F16&16 A+16&16 F16&16 A+16&16 @ENV1{127,53,102,127,102,9,0} E16&16&16&16&16&16&16&16&16&16&16&16&16&16&16&16 R16&16&16&16&16&16 @ENV1{127,23,116,9,0} O5 D16&16 O4 F16&16 @ENV1{127,45,106,9,0} F16&16&16&16 R16&16 O3 G16&16&16&16 G16&16&16&16 @ENV1{127,23,116,9,0} G16&16 O5 C16&16 R16&16 R16&16 @ENV1{127,45,106,9,0} O4 D16&16&16&16 D16&16&16&16 @ENV1{127,23,116,9,0} D16&16 R16&16 D16&16 B16&16",
+    "Q100 T133 L16 @0 V109 @ENV1{127,21,127,9,0} @VIB1{53,18,25} @GLI0 O3 C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O3 C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O3 C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O3 C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O2 A+16&16 @ENV1{127,11,127,9,0} O3 A+ R @ENV1{127,21,127,9,0} O2 A+16&16 @ENV1{127,11,127,9,0} O3 A+ R @ENV1{127,21,127,9,0} O2 A+16&16 @ENV1{127,11,127,9,0} O3 A+ R @ENV1{127,21,127,9,0} O2 A+16&16 @ENV1{127,11,127,9,0} O3 A+ R @ENV1{127,21,127,9,0} C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O3 C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O3 C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O3 C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O2 A+16&16 @ENV1{127,11,127,9,0} O3 A+ R @ENV1{127,21,127,9,0} O2 A+16&16 @ENV1{127,11,127,9,0} O3 A+ R @ENV1{127,21,127,9,0} O2 A+16&16 @ENV1{127,11,127,9,0} O3 A+ R @ENV1{127,21,127,9,0} O2 A+16&16 @ENV1{127,11,127,9,0} O3 A+ R @ENV1{127,21,127,9,0} C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O3 C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O3 C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O3 C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O2 A+16&16 @ENV1{127,11,127,9,0} O3 A+ R @ENV1{127,21,127,9,0} O2 A+16&16 @ENV1{127,11,127,9,0} O3 A+ R @ENV1{127,21,127,9,0} O2 A+16&16 @ENV1{127,11,127,9,0} O3 A+ R @ENV1{127,21,127,9,0} O2 A+16&16 @ENV1{127,11,127,9,0} O3 A+ R @ENV1{127,21,127,9,0} C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O3 C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O3 C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O3 C16&16 @ENV1{127,11,127,9,0} O4 C R @ENV1{127,21,127,9,0} O2 A+16&16 @ENV1{127,11,127,9,0} O3 A+ R @ENV1{127,21,127,9,0} O2 A+16&16 @ENV1{127,11,127,9,0} O3 A+ R @ENV1{127,21,127,9,0} O2 B16&16 @ENV1{127,11,127,9,0} O3 B R O2 B O3 B @ENV1{127,21,127,9,0} O2 B16&16"
+]
+
+sound_btn = (100, 4, 16, 16)
+
 class Game:
     WIDTH = 120
     HEIGHT = 176
@@ -256,6 +266,8 @@ class Game:
         # self.enemys = []
 
         self.show_how_to = True
+
+        self.bgm = True
 
         #test
         # pyxel.mouse(True)
@@ -289,6 +301,45 @@ class Game:
         """画面変更時に必ず行う初期化を行うメソッド
         """
         self.scene = scene
+        self. __play_bgm()
+
+    def __play_bgm(self):
+        if not self.bgm:
+            return
+        if self.scene == Scene.TITLE:
+            pyxel.play(0, bgm_main[0], loop=True)
+            pyxel.play(1, bgm_main[1], loop=True)
+            pyxel.play(2, bgm_main[2], loop=True)
+        elif self.scene == Scene.PLAY:
+            pyxel.play(0, bgm_main[0], loop=True)
+            pyxel.play(1, bgm_main[1], loop=True)
+            pyxel.play(2, bgm_main[2], loop=True)
+
+    def __stop_bgm(self):
+        pyxel.stop(0)
+        pyxel.stop(1)
+        pyxel.stop(2)
+    
+    def play_se_1(self):
+        """ システム的な操作時の音 """
+        if not self.bgm:
+            return
+        
+        pyxel.play(3, 1)
+
+    def play_se_2(self):
+        """ ジャンプ音 """
+        if not self.bgm:
+            return
+        
+        pyxel.play(3, 0)
+
+    def play_se_3(self):
+        """ 衝突音 """
+        if not self.bgm:
+            return
+        
+        pyxel.play(3, 2)
 
     def __update_title(self):
         if pyxel.frame_count < 30:
@@ -297,9 +348,11 @@ class Game:
         if self.deviceChecker.is_pc():
             if pyxel.btnp(pyxel.KEY_RETURN):
                 self.__change_scene(Scene.PLAY)
+                self.play_se_1()
         else:
             if pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT):
                 self.__change_scene(Scene.PLAY)
+                self.play_se_1()
 
         
     def __update_play(self):
@@ -308,15 +361,20 @@ class Game:
             if pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT) and (pyxel.width / 2 - 8 <= pyxel.mouse_x <= pyxel.width / 2 - 8 + 16) and (102 <= pyxel.mouse_y <= 102+16):
                 link = f"https://twitter.com/intent/tweet?text=pyxel%E8%A3%BD%E3%82%B2%E3%83%BC%E3%83%A0%E3%80%8CGO%20FROG%E3%80%8D%E3%82%92%E3%83%97%E3%83%AC%E3%82%A4%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%E3%82%B9%E3%82%B3%E3%82%A2%E3%81%AF{int(self.traveled_distance / 10)}%E7%82%B9%EF%BC%81%0A%E2%86%93%E3%83%AA%E3%83%B3%E3%82%AF%E5%85%88%E3%81%A7%E9%81%8A%E3%81%B9%E3%82%8B%E3%82%88%E3%80%82%0Ahttps%3A%2F%2Fokapping.github.io%2FGO_FROG%2F%0A%0A%E5%88%B6%E4%BD%9C%E8%80%85%20%3A%20%40app_okapping%0A%23GO_FROG%20%23pyxel%20%23python%20"
                 webbrowser.open(link)
+                self.play_se_1()
                 return
 
-            if self.game_over_count > 30:
+            if self.game_over_count > 15:
                 if self.deviceChecker.is_pc():
                     if pyxel.btnp(pyxel.KEY_RETURN):
                         self.__game_init()
+                        self.__change_scene(Scene.TITLE)
+                        self.play_se_1()
                 else:
                     if pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT):
                         self.__game_init()
+                        self.__change_scene(Scene.TITLE)
+                        self.play_se_1()
             
             self.game_over_count += 1
             return
@@ -325,9 +383,11 @@ class Game:
             if self.deviceChecker.is_pc():
                 if pyxel.btnp(pyxel.KEY_RETURN):
                     self.show_how_to = False
+                    self.play_se_1()
             else:
                 if pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT):
                     self.show_how_to = False
+                    self.play_se_1()
             return
 
         self.player.update()
@@ -401,14 +461,28 @@ class Game:
             for (px, py) in f_point:
                 if rx < px < rx+rw and ry < py < ry+rh:
                     self.game_over = True
+                    self.play_se_3()
                     if self.deviceChecker.is_pc():
                         pyxel.mouse(True)
 
 
     def update(self):
         # Qキーで離脱
-        if pyxel.btnp(pyxel.KEY_Q):
-            pyxel.quit()
+        # if pyxel.btnp(pyxel.KEY_Q):
+        #     pyxel.quit()
+
+        # 音量ボタンの判定
+        if pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT):
+            x, y, w, h = sound_btn
+            if (
+                x <= pyxel.mouse_x < x+w
+                and y <= pyxel.mouse_y < y+h
+            ):
+                self.bgm = not self.bgm
+                if self.bgm:
+                    self.__play_bgm()
+                else:
+                    self.__stop_bgm()
 
         self.background.update()
         if self.scene == Scene.TITLE:
@@ -427,11 +501,12 @@ class Game:
         pyxel.blt(pyxel.width / 2 - size_x / 2, offset, 1, 0, 0, size_x, size_y, 12)
         pyxel.dither(1)
 
-        if self.deviceChecker.is_pc():
-            msg = "ENTER to START"
-        else:
-            msg = "TAP to START"
-        pyxel.text(pyxel.width / 2 - (len(msg) * pyxel.FONT_WIDTH // 2), 100, msg, 1)
+        if not pyxel.frame_count < 30:
+            if self.deviceChecker.is_pc():
+                msg = "ENTER to START"
+            else:
+                msg = "TAP to START"
+            pyxel.text(pyxel.width / 2 - (len(msg) * pyxel.FONT_WIDTH // 2), 100, msg, 1)
 
     def __draw_play(self):
         
@@ -544,4 +619,12 @@ class Game:
         elif self.scene == Scene.PLAY:
             self.__draw_play()
         # pyxel.text(20, 90, f"MOUSE_BUTTON_LEFT: {pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT)}", 1)
+
+        # 音量ボタンの配置
+        if self.bgm:
+            u, v = 0, 64
+        else:
+            u, v = 16, 64
+        x, y, w, h = sound_btn
+        pyxel.blt(x, y, 0, u, v, w, h, 6)
 Game()
